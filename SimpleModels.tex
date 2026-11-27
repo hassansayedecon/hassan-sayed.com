@@ -69,7 +69,7 @@
 \href{https://hassansayedecon.github.io/hassan-sayed.com/SimpleModels.pdf}{\textbf{Updated frequently, click here for latest version.}}}
 \author{Hassan Sayed
 \thanks{\href{mailto:hsayed@cgdev.org}{hsayed@cgdev.org}, Postdoctoral Scholar, Market Shaping Accelerator, Center for Global Development.
-I would like to thank Pietro Ortoleva, Francesco Fabbri, Faruk Gul, Quan Le, Dan McGee, Xiaosheng Mu, Kim Sarnoff, Chris Snyder, Eric Trueswell; and audiences at Stony Brook, the Midwest Theory Conference, and the Center for Global Development for productive discussions and feedback.
+I would like to thank Pietro Ortoleva, Francesco Fabbri, Faruk Gul, Quan Le, Alessandro Lizzeri, Dan McGee, Xiaosheng Mu, Kim Sarnoff, Chris Snyder, Eric Trueswell; and audiences at Stony Brook, the Midwest Theory Conference, and the Center for Global Development for productive discussions and feedback.
 }
 }
 
@@ -78,9 +78,7 @@ I would like to thank Pietro Ortoleva, Francesco Fabbri, Faruk Gul, Quan Le, Dan
 \maketitle 
 \begin{abstract}
 \normalsize
-Many real-world decisions rely on models and data supplied by experts, like consultants, researchers, and AI chatbots. I study how model simplification distorts data collection when experts want to make decisionmakers optimistic. A receiver decides whether to adopt an initiative and, if so, must make an implementation choice. However, she is uncertain about the data-generating process (DGP) mapping these choices to outcomes. A sender, who wants to maximize the probability of adoption, samples data and estimates a model of this DGP. The sender is either an accurate or simple type. The accurate sender recovers the true DGP. The simple sender is misspecified and assumes the \emph{curvature} of the DGP has a predetermined value. I show that if the receiver suspects the sender might be simple, she must also entertain alternative DGPs, which the sender can influence through his choice of underlying data. In equilibrium, a simple sender samples data only about extreme choices the receiver is unlikely to make. This leaves room for alternative DGPs that imply higher outcomes at intermediate choices the receiver is likely to make, making her more likely to adopt the initiative. An accurate sender benefits from being misperceived as simple because the receiver entertains alternative DGPs that make her more likely to adopt the initiative than if she knew the truth. The accurate sender benefits most when simple senders are ``polarized'' and estimate only extremely low- or high-curvature models. In the limit, these correspond to linear regressions and ``worst-case scenarios.''
-
-%Many real-world decisions rely on models and data supplied by experts, such as consultants, financial advisors, and AI chatbots. I study how model simplification shapes experts' incentives to collect data when their goal is to make decisionmakers optimistic. A receiver decides whether to adopt an initiative and, if so, which choice to make under it, but is uncertain about the data-generating process (DGP) mapping her choices to outcomes. A sender, who wants to maximize the probability she adopts the initiative, samples data and reports a model of this DGP. He either estimates the DGP accurately or is ``simple,'' and assumes its \emph{curvature} takes a predetermined value. I show that a simple sender samples data only about extreme choices. The reason is that a receiver who suspects that a sender is simple entertains alternative DGPs that fit his data. When his data strategically cover only extreme choices, these alternatives bend above his original model across most of the receiver's choice space. This raises her expected utility from those choices and makes her more likely to adopt the initiative. An accurate sender benefits from being misperceived as simple, because the receiver then entertains the same alternatives and becomes more likely to adopt the initiative, allowing simple senders to persist in equilibrium. An accurate sender benefits most when simple senders are ``polarized'' into those who estimate only extremely low or extremely high curvature models. In the limit, these simple senders only provide linear regressions or ``worst-case scenario'' models.
+Many real-world decisions rely on models and data supplied by experts, like consultants, researchers, and AI chatbots. I study how model simplification distorts data collection when  experts are biased. A receiver decides whether to adopt an initiative and, if so, must make an implementation choice. However, she is uncertain about the data-generating process (DGP) mapping these choices to outcomes. A sender, who wants to maximize the probability of adoption, samples data and estimates a model of this DGP. The sender is either an accurate or simple type. The accurate sender recovers the true DGP. The simple sender is misspecified and assumes the \emph{curvature} of the DGP has a predetermined value. I show that if the receiver suspects the sender might be simple, she must also entertain alternative DGPs, which the sender can influence through his choice of underlying data. In equilibrium, a simple sender samples data only about extreme choices the receiver is unlikely to make. In this case, the sender entertains alternative DGPs that deliver higher expected utility than the sender's original model, increasing her likelihood of adopting the initiative. An accurate sender benefits from being mispersceived as simple because the receiver continues to entertain these alternative DGPs, making her more likely to adopt the initiative than if she knew the truth. An accurate sender benefits most when the type space of simple senders is ``polarized'' and they estimate only extremely low- or high-curvature models. In the limit, these correspond to linear regressions and ``worst-case scenarios.''
 \end{abstract}
 \end{titlingpage}
 
@@ -88,44 +86,47 @@ Many real-world decisions rely on models and data supplied by experts, like cons
 \onehalfspacing
 
 \section{Introduction}
-Consider a policymaker debating whether to launch a carbon tax reform.
-She will launch it if she believes she can improve household welfare by setting the right tax.
-She understands the relationship between taxes and welfare is curved, and that the optimal tax lies in the middle, but needs more information about the curve's precise shape.
-So, she hires a consultant.
-He collects data on past reforms and presents her with a \emph{model}, which predicts how different taxes map to different welfare levels.
-But three issues complicate this interaction.
-First, if the policymaker launches the reform, the consultant will receive credit for helping her.
-He does not care which tax she chooses, but wants her to be \emph{optimistic} enough to launch it.
-Second, the consultant's model may be too \emph{simple}.
-Suppose he gives her a \emph{linear regression} of welfare on taxes.
-Because the policymaker believes the relationship is curved, she does not take his model at face value, and considers alternative curves that could have produced similar data.
-This leads to a third issue: the consultant chose those data.
-They may describe the effects of very low or high taxes, and say little about moderate taxes.
-They may also have been chosen strategically to get her to launch the reform.
+Decisionmakers are often uninformed about the effects of their choices.
+As a result, they rely on \emph{models}: stylized depictions of how those choices map to outcomes of interest.
+These models are often provided by \emph{experts}, such as researchers and consultants, who possess domain expertise that allows them to interpret complex, real-world data.
+A policymaker may hire an economist to provide a model of a new cash-transfer program.
+A management consultant may provide a CEO with scenarios illustrating the effects of a workforce initiative.
+A politician may provide voters a \emph{narrative model} of the effects of a new law.
+Models like these provide a convenient language for decisionmakers to assess their choices.
+Indeed, they drive real-world choices, from optimistic hiring \citep{flynn2025contagious} to political engagement \citep{levy2022misspecified,eliaz2026news}. 
 
-This example reflects a broader phenomenon: decisionmakers rely on experts to model the world for them.
-Investors hire financial advisors to model stock returns, voters use politicians' narratives to understand laws, and, increasingly, decisionmakers ask AI chatbots to synthesize internal data into recommendations.
-Models provide a convenient informational language for understanding the effects of our choices, but the experts who supply them may have their own incentives to shape how optimistic we are about those effects.\footnote{The theoretical literature often takes the view that ``narratives'' of our choices represent one common form of a model. \citet{flynn2025contagious} show that macroeconomic narratives can generate optimistic hiring. Narratives of policies' effects can generate political engagement \citep{levy2022misspecified,eliaz2026news}. Simultaneously, models that are \emph{too simple} can reduce the quality of our choices, from investing to price-setting \citep{10.1257/aer.107.4.967,han2024minds}.}
+But these interactions also generate a friction: the experts who supply models may have incentives to influence how decisionmakers view the effects of their choices.
+Consider an investor deciding whether to invest her money with a firm.
+A financial advisor, who works for that firm, provides her a model estimating how much money she will make from different assets.
+The advisor will earn a commission if she invests with the firm, regardless of the assets she chooses.
+While professional norms prevent him from fabricating information, he can still increase the likelihood she invests by strategically choosing the \emph{data} he estimates his model on.
+Indeed, data choice of this sort is a key margin of persuasion \citep{di2021strategic,farina2026communicating}.
 
-This paper studies how model simplicity and strategic data collection shape what we learn from experts who want to make us optimistic.
-A receiver must decide whether to adopt an initiative.
-If she adopts it, she must make a choice, but is unsure about the data-generating process (DGP) mapping her potential choices to outcomes.
-She hires an expert sender to collect data and use it to estimate a model of that DGP.
-The sender has a type: he is either ``accurate,'' and recovers the true DGP; or ``simple,'' and calibrates the curvature of his model to a fixed value.
-The sender wants to maximize the probability  she adopts the initiative.
-The key is that because the receiver knows the model might be simple, she entertains alternative DGPs that could have produced his data.
-By choosing those data, the sender can shape which alternatives the receiver considers.
+A second friction is that experts' models may be too simple.
+Financial advisors may dogmatically believe an asset is very risky (or riskless), rather than letting the \emph{data} speak to its risk \citep{10.1257/aer.107.4.967,linnainmaa2021misguided}.
+A common criticism of models used to design climate change policy is that they calibrate key parameters to arbitrary values, rather than letting the data inform them \citep{pindyck2013climate}.
+Simple models of strategic pricing can even generate price wars \citep{han2024minds}.
+These frictions are important to understand as decisionmakers increasingly rely on ``robo-advisors'' and AI chatbots to map internal data into recommendations.
 
-I show two sets of results.
+This paper studies how the interaction of model simplicity and strategic data collection shapes what we learn from models provided by biased experts. A Bayesian receiver must decide whether to adopt an initiative.
+If she adopts it, she must make a choice, but is unsure about the data-generating process (DGP) mapping choices to outcomes.
+She hires an expert sender to collect data and estimate a model of that DGP.
+The sender is also Bayesian, but has a type: he is either ``accurate,'' and recovers the true DGP; or ``simple,'' in that he dogmatically believes the \emph{curvature} of the true DGP takes a fixed value, and so calibrates his model to that value.
+The sender wants to maximize the probability she adopts the initiative.
+The key is that because the receiver knows the sender might be simple, she entertains alternative DGPs that could have produced his data.
+By choosing those data, the sender can shape which alternatives she considers.
+
+I show three sets of results.
 First, I find that a simple sender will strategically collect data about extreme choices the receiver is unlikely to make.
 The reason is that the spread of his data determines where alternative DGPs agree with his original model.
 Because these alternatives differ from his model in their curvature, the sender can choose the spread of his data to ensure that they bend above his original model at intermediate choices.
 This raises the receiver's perceived expected utility from her best choice, making her more likely to adopt the initiative.
 
-Second, I show that extreme, simple models persist in equilibrium because simple senders create a positive externality for accurate senders. If an accurate sender is mistaken for a simple one, the receiver entertains both the true DGP and more optimistic alternatives, making her more likely to adopt the initiative.
-This benefit is larger the farther a simple sender's assumed \emph{curvature} is from the receiver's prior expectation, and is maximized when accurate senders are surrounded only by simple senders who assume extremely low or high curvature.
-These include \emph{linear regression} models and \emph{worst-case scenarios}, which assume the costs of actions are as high as possible.
-
+Second, I show that an accurate sender benefits from being mistaken for a simple one. In this case, the receiver entertains both the true DGP (which the accurate sender provides) and more optimistic alternatives, making her more likely to adopt the initiative.
+Both accurate and simple senders thus receive positive rents, creating a channel for both sender types to coexist.
+Third, I show that accurate senders benefit most when simple experts \emph{polarize} into two groups: those who assume the relationship between choices and outcomes is nearly linear, and those who assume that the costs of actions are as high as possible.
+The reason is that the accurate sender's benefit from being perceived as simple is larger the farther the \emph{curvature} of his model is from the receiver's prior expectation, and is maximized when accurate senders are surrounded only by simple senders who assume extremely low or high curvature.
+In limiting cases, these correspond to ``linear regression'' models and ``worst-case scenario'' models.
 
 \paragraph{Model Overview}
 A receiver --- such as a policymaker, CEO, investor, or voter --- is debating whether to launch an initiative --- such as a tax reform or a round of layoffs --- or to take an outside option.
@@ -158,13 +159,12 @@ Given the data he collects, the sender provides the receiver with the best-fitti
 Crucially, the receiver cannot simply take his data and fit her own model to them.
 This means that she requires the expertise of someone like the sender to interpret data.
 The sender is, in turn, bound by scientific or professional norms that ensure he provides the best-fitting model.
-This still permits him scope to manipulate the receiver's beliefs through his  \emph{choice of data}.
+This still permits him scope to manipulate the receiver's beliefs through his \emph{choice of data}.
 
 The receiver observes the sender's model, updates over the set of DGPs, and, if she launches the initiative, makes the choice that maximizes her expected utility.
 She launches the initiative if this expected utility exceeds the value of her outside option.
 The sender's goal is to maximize the probability she launches the initiative.
-For instance, a consultant gains credit and reputation for helping launch a reform, and a financial advisor earns fees when a client invests, regardless of the eventual outcome.
-The sender thus wants to make her \emph{optimistic} in the sense of maximizing her \emph{perceived} expected utility from launching it.
+For instance, a financial advisor may earn a commission if a client invests with his firm (regardless of which specific assets she chooses); an economist may receive reputational credit if he can claim credit for helping an NGO launch a large program; or a politician may have ideological motives for launching laws.
 
 
 \paragraph{Receiver Learning and Sender Sampling}
@@ -271,13 +271,13 @@ This requires placing substantial mass on extreme choices, some of which lie out
 A simple sender who estimates a \emph{high curvature} model, such as a worst-case scenario, samples \emph{locally}.
 Upon seeing a high curvature model, the receiver mostly entertains alternative DGPs with \emph{flatter} curvature.
 Under local sampling (left panel), these flatter DGPs lie above his model. Under dispersed sampling, they would lie below it.
-Local sampling therefore makes the receiver more optimistic.
+Local sampling therefore makes the receiver have conditionally higher expected utility.
 Moreover, he samples in a small neighborhood of either the receiver's lowest or highest feasible choice, where he expects his model to be steepest.
 
 This combination of model simplicity and strategic sampling benefits the accurate sender.
 Because the receiver cannot tell whether a model came from a simple or an accurate sender, she entertains alternative DGPs even when the model is in fact accurate.
 Since simple senders sample strategically, these alternative DGPs deliver higher expected utility on average than the original model itself.
-The receiver thus weighs not only the true DGP, which the accurate sender knows to be correct, but also alternative DGPs more optimistic than the truth.
+The receiver thus weighs not only the true DGP, which the accurate sender knows to be correct, but also alternative DGPs that deliver higher expected utility than the truth.
 This makes her more likely to adopt the initiative, which benefits the accurate sender.
 
 I then extend the baseline model to multidimensional choices and show that simple senders collect data that maximize collinearity between variables.
@@ -351,53 +351,39 @@ Instead, it can arise because extreme models are the ones that make accurate exp
 \end{figure}
 
 
-
-
-%
-%\paragraph{Sender Competition (to fix/formalize)}
-%The final set of results studies competition between multiple senders who face overhead costs of providing a model.
-%We model two senders who set prices and receive a reputational gain from making $R$ optimistic.
-%We show that if the cost of model provision is relatively high, $R$ only buys a model from a single sender who under/overestimates tradeoffs.
-%Thus, model simplicity continues to survive into settings with competition.
-%However, the subtlety is that because senders receive a reputational gain from providing $R$ a simple model, they may be willing to price their models below cost.
-%
-%However, if the cost of model provision is relatively low and, in addition, the magnitude of the reputational gain from supplying a simple model is small, a receiver may be willing to purchase models from both senders instead of buying a single simple model from one.
-%On the one hand, this generates perfect learning, since $R$ can piece together the true model from both of their pieces of information.
-%On the other hand, this erases senders' reputational gain from model simplification.
-%Senders are no longer willing to price below cost, generating both an intensive margin (prices) and extensive margin (number of models) discontinuity in expenditures for the sender.
-
 \paragraph{Overview of Paper} Section \ref{section:setup} lays out the basic model.
 Section \ref{section:learning} characterizes learning, presents the results on strategic data sampling, and then the results with multivariate choices.
 Section \ref{section:extensions} addresses further extensions.
 Section \ref{section:simple} studies the accurate sender's design problem and the supply of simple models.
-%Section \ref{section:competition} investigates how these distortions become change when considering competition between multiple senders.
 Section \ref{section:conclusion} concludes.
 The remainder of this section reviews the relevant literature.
 
 \paragraph{Literature}\label{section:literature}
-This paper broadly adds to our understanding of how we learn from externally-provided models and data, and how incentives to make us optimistic distort the design of information through strategic data collection and model simplification.
-Its key contribution is to characterize what \emph{sorts} of data model senders may strategically sample, how incentives to strategically sample data are informed by the simplicity of their models' curvature, and how the interaction of both can generate gains from providing ``simple models.'' 
+This paper broadly adds to our understanding of communication when information comes in the language of models and data.
+Its key contribution is to characterize the \emph{shape} of the datasets experts provide, how incentives to strategically sample data are informed by the simplicity of their models' curvature, and how the interaction of both can generate gains from ``model simplification.'' 
 
-The paper is most closely related to the literature on persuasion with models, in particular \citet{schwartzstein2021using}.
-In their paper, a sender proposes a model to interpret a fixed history of data.
-A receiver adopts the proposed model only if it fits those data better than her default model, so the sender faces a tradeoff between a model's fit and how favorable it is to his preferred action.
-Subsequent work studies how senders tailor narratives to different receivers or emphasize weights on different variables \citep{aina2023tailored,barron2024narrative,aina2025weighting}, as well as competition between models or narratives \citep{eliaz2020model,montiel2022competing}.
-Much of this literature takes as given the past history of data that a model is fit on --- whether those data are exogenous or endogenously generated by a principal's or agent's choices \citep{eliaz2020model,levy2022misspecified}.
-
-I instead hold the set of models a sender considers fixed and make his \emph{data} collection endogenous.
+A large literature on persuasion with models, in particular \citet{schwartzstein2021using}, studies how experts can use different models to make the same history of data tell different stories \citep{aina2023tailored,barron2024narrative,aina2025weighting}, as well as competition between models or narratives \citep{eliaz2020model,montiel2022competing}.
+Much of this literature takes as given this past history of data --- whether those data are exogenous or endogenously generated by a principal's or agent's choices \citep{eliaz2020model,levy2022misspecified}.
+I instead hold fixed the set of \emph{models} a sender considers and allow his original \emph{data collection} process to be endogenous.
 The sender first chooses a data collection rule and then must provide the best-fitting model to those data, given his type.
 Model fit is thus a constraint on the sender rather than a tool of persuasion.
-The receiver is fully Bayesian and knows the sender's model may be simple, yet can still be made optimistic because the alternative DGPs she considers depend on the data he sampled.
-The use of strategic \emph{sampling} thus interacts with a sender's model simplicity to make the receiver believe her expected utility is \emph{higher} than under the model provided by the sender.
-In this sense, my paper shows that gains from model simplicity or strategic sampling can arise without any role for noise in the data, in contrast to papers where model-based persuasion trades off model fit and belief manipulability \citep{aina2023tailored,barron2024narrative,aina2025weighting}.
-This channel is also distinct from departures from a status quo or the inclusion of confounding variables, as in \citet{eliaz2020model}, and from work where a receiver selects between models with different sample sizes and degrees of complexity \citep{montiel2022competing}.
 
-
-Although the receiver does not observe the data themselves, the sender's hands are tied by his initial data collection.
+While there is a literature on manipulating beliefs through endogenous data collection, in my model, the sender's hands are tied by his initial data collection.
 This assumption contrasts with other papers where data are endogenously generated either through follow-on evidence generation \citep{dai2026bayesian}, selective disclosure \citep{felgenhauer2014strategic}, nonrandom sampling \citep{di2021strategic}, or sequential data acquisition with endogenous stopping \citep{henry2019research}.
 These papers show that the ability of a sender to persuade a receiver often depends on the sorts of signals about data a sender can transmit.
-Here, data collection matters not through the signals the receiver observes, but through the set of DGPs she is able to rule out.
-In my setting, I show that a sender's desire to make the receiver optimistic coupled with model simplicity creates a tractable characterization of data sampling: the sender either locally samples data in the smallest possible neighborhood of a single extreme receiver choice, or samples dispersed data about both extreme choices.
+By contrast, my paper is concerned with describing the qualitative \emph{shape} of senders' datasets: the sender either locally samples data in the smallest possible neighborhood of a single extreme receiver choice, or samples dispersed data about both extreme choices.
+
+Additionally, a key departure from much of the literature is that both the sender and receiver in my model are \emph{Bayesian}.
+The receiver knows the sender's model may be simple, yet can still be made optimistic because the alternative DGPs she considers depend on the data the sender sampled.
+In this sense, the key innovation is that while all senders are still Bayesian, they are heterogeneous in their beliefs, and some are \emph{dogmatic} in what they believe about the curvature of the true DGP.
+My paper shows that gains from model simplicity or strategic sampling can arise without any role for noise in the data, in contrast to papers where model-based persuasion trades off model fit and belief manipulability \citep{aina2023tailored,barron2024narrative,aina2025weighting}.
+This channel is also distinct from departures from a status quo or the inclusion of confounding variables, as in \citet{eliaz2020model}, and from work where a receiver selects between models with different sample sizes and degrees of complexity \citep{montiel2022competing}.
+
+More broadly, my paper provides a channel through which simple models coexist with accurate ones, precisely because accurate senders benefit from being misperceived as simple.
+This ``supply-side'' explanation of why ``simple information'' persists is different from ``demand-side'' explanations, many of which assume bounded rationality or rational inattention on the part of \emph{receivers} \citep{perez2012complicating, bloedel2018persuasion, lipnowski2020attention, eliaz2021strategic, burkovskaya2026causal}.
+The most closely related paper is \citet{gleyze2022value}, who show that an informed sender can gain when facing a Bayesian receiver by delegating model provision to a (potentially misspecified) sender.
+The results on polarization are closely related to \citet{izzo2023ideological}.
+
 
 Many of the examples in the paper concern \emph{delegation} to experts.
 There is a long line of literature --- particularly in organizations and finance --- studying this process, including mistrust in experts \citep{cheng2022distrust}, uncertainty about expertise \citep{kishishita2020not}, and its interaction with persuasion \citep{kolotilin2025persuasion}.
@@ -410,14 +396,7 @@ Thus, this paper is related to an older literature on omitted variable bias in e
 It also connects the paper to theoretical work like \citet{levy2022misspecified}, \citet{gleyze2022value}, and \citet{eliaz2025false} --- who show that model misspecification may interact with competitive pressures or uncertainty about data estimation to generate a range of outcomes from improved communication and engagement to political cycles and the prevalence of false models.
 More broadly, this paper studies a model where the receiver entertains a well-specified set of DGPs and a sender estimates a misspecified model.
 It thus contributes to a deeper theoretical literature on Berk-Nash equilibrium and learning with misspecified beliefs \citep{alonso2016bayesian, esponda2016berk, spiegler2016bayesian, heidhues2018unrealistic, mailath2020learning, bohren2021learning,fudenberg2021limit,de2022non,levy2022persuasion,bohren2025misspecified}.
-A key feature of my paper is that simple senders genuinely believe that their misspecification is an appropriate characterization of the data-generating process\footnote{I.e., in the model, simple senders have a prior over the constant and linear term in the data-generating process only, not on the quadratic term as well.}, thus allowing them to benefit (in their view) from strategic sampling.
-
-A key finding of this paper is that senders may generally benefit from providing \emph{simpler} models to receivers.
-The idea that senders can benefit from simple models is also captured by \citet{perez2012complicating}, \citet{bloedel2018persuasion}, \citet{lipnowski2020attention}, \citet{eliaz2021strategic}, and \citet{burkovskaya2026causal}.
-While many of these papers are driven by behavioral assumptions like bounded rationality or rational inattention, the findings in this paper are driven by the coupling of dispersed data collection with model curvature. Given a sender's model, a receiver will entertain alternative DGPs.
-The set of these alternative DGPs is determined by the \emph{simplicity} of the sender's model (which is given by assuming a fixed curvature), and the expected utility they generate for the receiver increases or decreases with the spread of the sender's data sampling.
-In particular, the present paper shows that a sender informed of the true DGP can benefit by making the receiver think his model was estimated by a sender who had an artificially simple model \emph{and} strategically sampled.
-The most closely related paper is \citet{gleyze2022value}, who show that an informed sender can often gain by delegating model provision to a (potentially misspecified) sender.
+A key feature of my paper is that simple senders genuinely believe that their misspecification is an appropriate characterization of the data-generating process,\footnote{I.e., in the model, simple senders have a prior over the constant and linear terms in the data-generating process only, not on the quadratic term as well.} thus allowing them to benefit (in their view) from strategic sampling.
 
 Finally, because of its reliance on models as information structures, the present paper also adds to a longer literature on (Bayesian) persuasion \citep{kamenica2011bayesian}, as well as persuasion and competition \citep{gentzkow2017bayesian,wang2013bayesian}.
 In particular, receivers in the present paper are uncertain as to the source of data or the broader class of models a sender entertained.
@@ -431,7 +410,6 @@ If she adopts the initiative, she must make a choice to maximize an outcome asso
 To inform her choice, she enlists the services of $S$, who provides her a model that predicts how her choices map to outcomes under the initiative.
 $S$ collects data and provides $R$ a (potentially misspecified) model describing those data.
 $R$ sees $S$'s model, updates, and then makes the choice that maximizes the expected outcome.
-Throughout, I use the running example from the introduction where $R$ is a policymaker tasked with designing a carbon tax, and $S$ is a consultant who models the effects of different taxes.
 
 
 \subsection{Receiver and DGPs}
@@ -472,15 +450,7 @@ U_q(d) = \begin{cases}
 \end{align*}
 and she makes a decision $d \in X \cup \{s\}$ to maximize $U_q(d)$.
 
-In the running example, $R$ is a policymaker who is debating a carbon tax reform.
-The status quo $s$ is to do nothing.
-If she launches a reform, however, she must also choose a carbon tax $x$.
-$y$ represents the welfare of a representative household or voter, under either the status quo or the reform. 
-Higher taxes reduce emissions and improve health outcomes, but may also increase energy prices and reduce private sector activity.
-The single choice of a tax rate $x$ may have different consequences for welfare, depending on the \emph{aggregate} of these different effects.
-If she launches the initiative, the policymaker would like to balance these effects and choose the tax rate that maximizes expected welfare.
-
-However, there are many other interpretations of the receiver, her choices $x$, and the outcomes $y$ they map to.\footnote{I utilize these simple preferences for higher $y$ in the baseline model, but Section \ref{section:forecast} extends them to evaluate settings where $R$ also values \emph{forecast accuracy}, and thus knowing the true DGP.}
+There are many interpretations of the receiver, her choices $x$, and the outcomes $y$ they map to.\footnote{I utilize these simple preferences for higher $y$ in the baseline model, but Section \ref{section:forecast} extends them to evaluate settings where $R$ also values \emph{forecast accuracy}, and thus knowing the true DGP.}
 \begin{enumerate}
 \item Imagine that $R$ is an investor debating whether to invest her savings in a managed fund. Her status quo is to keep her savings in a savings account. If she invests, she must choose the share $x$ of her savings to allocate to the fund. $y$ represents her returns.
 \item Imagine that $R$ is a CEO debating whether to launch a workforce restructuring initiative. If she launches the initiative, she will choose the number of layoffs $x$ to make. $y$ represents the firm's profits.
@@ -538,10 +508,6 @@ A type $\delta$ sender is able to provide $R$ a model in the set $F_{\delta}$.
 F_{\delta} := \{f_\delta \in F_R : f_\delta(x) = \beta_0+\beta_1x - \delta x^2, (\beta_0,\beta_1) \in \mathbb{R}^2 \}.
 \end{align*}
 The interpretation is that a simple, type $\delta$ sender \textbf{calibrates} the curvature of the convex loss to $\delta$.
-
-In our running example, the consultant may calibrate the elasticity of firms' response to carbon taxation using a fixed value, rather than estimating it from the data.
- This may be because he believes that firms will always respond in that specific way, either because that is a number he saw in the academic literature, or because years of experience have led him to believe that number.
- The key is that the simple sender believes the \emph{curvature} of the relationship between $x$ and $y$ takes a fixed value.
  
 We denote by $P_{f_S}^\delta$ a type $\delta$ sender's prior over models $f_S \in F_\delta$.
 Because he fixes $\delta$, he has a prior only over $\beta_0$ and $\beta_1$.
@@ -557,13 +523,10 @@ In turn, the full type space $\Theta$ is given by $\Theta = \Gamma \cup \{a\}$.
 There are two simple sender types that will be of particular interest to our analysis.
 The first is a type $\delta = 0$ sender. He estimates models of the form $y = \beta_0+\beta_1x$.
 This sender is effectively running a linear regression of $y$ on $x$, even though the receiver believes the true relationship is given by a nonlinear DGP.
-In the example, the policymaker may believe small carbon taxes generate meaningful reductions in pollution without adverse effects, but very high taxes lead to higher energy prices or lower business activity.
-These nonlinear effects would be neglected if a consultant presented a linear regression of welfare on tax rates. 
 
 The second is a type $\delta = \overline{\gamma}$ sender.
 He estimates models of the form $y = \beta_0+\beta_1x-\overline{\gamma}x^2$, where $\overline{\gamma}$ is fixed at its highest possible value.
 This sender estimates a ``worst-case'' model: he always assumes the magnitude of the convex loss is as large as possible and, hence, assumes the \emph{curvature} of the tradeoff between choices and outcomes is as sharp as possible.
-In our example, the consultant may assume that higher taxes always have maximally deleterious effects on the business sector, which the policymaker may believe is unlikely.
 
 \paragraph{Sender's Data}
 Before providing a model to the receiver, the sender first collects data about certain choices.
@@ -610,12 +573,12 @@ There are several interpretations of this assumption. The first is that the send
 The second is that, although the receiver may be unable to observe or interpret the raw data herself, the sender's model will be audited at some point.
 That audit could be performed by the receiver's organization, or externally by a broader scientific community.
 
-In the running example, there are three reasons the consultant might provide the best-fitting model given his type.
-First, suppose he is a trained economist who relies on standard methods, such as regressions or structural estimation.
-Even if the policymaker cannot interpret the raw data herself, her organization can request a replication package to verify that his model fits his data.
-Second, his work is subject to scrutiny from the broader research community, which would expose fabricated data or poor model fit.
-Third, the policymaker can go back and forth with the consultant until he justifies why his model best describes the data.
-In each case, the consultant cannot misrepresent how well his model fits his data, but he remains free to choose which data to collect.
+In the running examples, there are three reasons the sender might provide the best-fitting model given his type.
+First, suppose he is a trained scientist who relies on standard methods, such as regressions or structural estimation.
+Even if the receiver cannot interpret the raw data herself, her organization can request a replication package to verify that his model fits his data.
+Second, his work is subject to scrutiny from the broader scientific or professional community, which would expose fabricated data or models.
+Third, the receiver can go back and forth with the sender until he justifies why his model best describes the data.
+In each case, the sender cannot misrepresent how well his model fits his data, but he remains free to choose which data to collect.
 This allows me to isolate how model \emph{simplicity} and strategic \emph{data collection} shape learning and sender behavior.
 
 \paragraph{Sender's Preferences}
@@ -632,18 +595,17 @@ U^\theta(f_S) = \mathbb{E}_{f_R|f_S}^R[f_R(x^*(f_S))],
 \end{align*}
 which represents the receiver's \emph{perceived} expected utility at her consequent choice.
 
-The interpretation is that the sender would like to make the receiver \emph{optimistic} about the expected impact of her choices.
-In our running example, the sender receives credit for informing the policymaker's decision if the policymaker launches the carbon tax reform, which can bring him future business or provide him a fixed commission. 
-The sender cares less about the specific carbon tax that the receiver picks, but instead wants her to believe her perceived expected utility will be high enough to launch the program in the first place.\footnote{One of the key insights of the paper is that the receiver entertains not only the sender's original model but also alternative DGPs that, on average, deliver strictly higher expected utility. Thus, in equilibrium, the receiver's perceived expected utility tends to exceed that implied by the sender's original model.}
+The interpretation is that the sender benefits from the receiver's choice to launch the initiative.
+For example, a financial advisor may receive a fixed fee whenever he helps an investor invest with his firm.
+This fee is often independent of what precise assets the investor chose.
+Or, a scientist may gain from helping a state government launch a carbon tax reform, because he holds significant ownership in a clean energy stock.
+The gain the sender receives may also be \emph{reputational}.
+A scientist or economist, for instance, may receive reputational credit for informing a policymaker's choice to adopt a program --- for example, because he is able to take credit for helping out a policymaker\footnote{If a scientist provided information that led a policymaker to \emph{not} adopt a program, this may be harder to list on his CV}.
+The sender's gain could be \emph{ideological}.
+If the receiver is a voter, and the sender is a politician or lobbyist who offers a narrative about the benefits of congestion pricing, he benefits if the referendum passes, regardless of the exact toll the voter implements.
+\footnote{One of the key insights of the paper is that the receiver entertains not only the sender's original model but also alternative DGPs that, on average, deliver strictly higher expected utility. Thus, in equilibrium, the receiver's perceived expected utility tends to exceed that implied by the sender's original model.}
 
-These preferences apply in a variety of settings.
-\begin{enumerate}
-\item If $R$ is an investor, $S$ is a financial advisor whose firm offers the index fund. He receives a fixed commission if she invests any minimum amount with the firm, regardless of how much she invests.
-\item If $R$ is a CEO, $S$ is a management consulting firm. If she launches the restructuring initiative based on its advice, the firm can claim credit for informing a large company's initiative.
-\item If $R$ is a voter, $S$ is a politician or lobbyist who offers a narrative about the benefits of congestion pricing. He benefits if the referendum passes, regardless of the exact toll $R$ implements.
-\item If $R$ is a researcher, $S$ is a large language model, such as an AI chatbot. If its information, such as a novel proof technique or computational method, persuades her to take on the risky project, its developer can point to the chatbot's influence on research, and she may be more likely to purchase a premium subscription.
-\end{enumerate}
-
+Finally, of key interest is the case where the sender is a large language model, such as an AI chatbot. If its information, such as a novel proof technique or computational method, persuades the receiver --- a ressearcher --- to take on the risky project, its developer can point to the chatbot's influence on research, and she may be more likely to purchase a premium subscription.
 
 \paragraph{Equilibrium}
 Given $p_a$ and $T$, an \textbf{equilibrium} consists of a sampling strategy $\mu_\theta^* \in M$ for each $\theta\in\Theta$; for each $f_S$, a receiver posterior $q(f_R|f_S)$ over $F_R$; and a receiver decision $d^*(f_S) \in X\cup\{s\}$, such that:
@@ -662,7 +624,7 @@ where $q(f_R|f_S;\mu,\mu_{-\theta}^*)$ is the posterior derived by Bayes' rule w
 The receiver's learning is affected by two key frictions. The first is that the sender's models are \emph{simple}: $S$ may be unable to think about problems exactly the way $R$ would like.
 This assumption is consistent with several interpretations.
 \begin{enumerate}
-\item \textbf{Tractability}: the sender's model may represent the culmination of a highly complex data synthesis process that makes it difficult to directly and fully estimate more complicated models. In the running example, the consultant may perform complex climate simulations which in turn feed into an intricate structural model before delivering a prediction of how carbon taxes map to welfare. Simple models --- such as the linear regression model --- may emerge as a necessity to make data synthesis tractable.
+\item \textbf{Tractability}: the sender's model may represent the culmination of a highly complex data synthesis process that makes it difficult to directly and fully estimate more complicated models. A scientist may perform complex simulations which in turn feed into an intricate structural model that delivers a prediction of a policy's effects. Simple models --- such as the linear regression model --- may emerge as a necessity to make data synthesis tractable.
 \item \textbf{Calibration}: instead of estimating parameters organically on data, $S$ may calibrate his models' curvature to a fixed value, such as an elasticity from the literature. Relatedly, the sender may believe that, based on his own experience, the true magnitude of the receiver's cost is always given by a fixed value.
 \item \textbf{Strategic behavior}: the sender may be able to make the receiver \emph{more optimistic} if she thinks his model was a simplified model. This will be a central result of the paper (Section \ref{section:simple}).
 \end{enumerate}
@@ -693,7 +655,7 @@ Consequently, I show that accurate senders gain from being misperceived as simpl
 The reason is that model simplicity leads the receiver to entertain not just the sender's original model, but also alternative DGPs that could have produced his data.
 Strategic sampling ensures that these alternative DGPs deliver higher expected utility.
 This means that even when the accurate sender provides the true DGP, the receiver rationally considers these alternative DGPs.
-From the perspective of the accurate sender, the receiver entertains not just the true DGP but also ones that are more optimistic than that truth, in turn making the receiver more likely to adopt the initiative.
+From the perspective of the accurate sender, the receiver entertains not just the true DGP but also ones that deliver higher expected utility than that truth, in turn making the receiver more likely to adopt the initiative.
 
 I then further generalize the baseline model with \emph{multidimensional choices}, and show that simple senders sample data in a way that maximizes \emph{collinearity} between different variables.
 In particular, if a sender \emph{neglects} interaction effects between two variables, he samples data so that they are as \emph{correlated} as possible.
@@ -737,10 +699,10 @@ f_R(x) = f_S(x)+(\gamma-\delta)\big(\sigma_\delta^2-(x-x_\delta)^2\big).
 \end{align*}
 \end{restatable}
 The proof of this result is contained in Appendix \ref{appendix:proofs}.
-Consider the policymaker and consultant. The consultant's model may be accurate.
-In this case, $f_R(x) = f_S(x)$, and the consultant's model is the true DGP.
+Suppose $S$ is an accurate sender.
+In this case, $f_R(x) = f_S(x)$, and his original model is the true DGP.
 However, it is also possible that the sender's model was simple.
-Thus, she considers both the consultant's original model and alternative DGPs that could rationalize the tax-welfare data the consultant saw.
+Thus, the receiver considers both the sender's original model and alternative DGPs that could rationalize the data the sender estimated his model on.
 
 In particular, note that the set of plausible DGPs she considers depends \emph{only} on the sampling strategy of the type $\delta$ sender, not the type $a$ sender.\footnote{The accurate sender's model is simply $f_S$, i.e. the member of this set where $\gamma=\delta$.}
 Mathematically, the set of plausible DGPs she considers, given a best-fitting model $f_S$, takes a simple form: they are all the sender's original model plus a constant, less a quadratic term centered at $x_\delta$.
@@ -907,7 +869,7 @@ However, in panel (b), the alternative DGPs are the same as in panel (a), except
 For values of $x$ close to $x_\delta$, they each deliver strictly higher utility than $f_S$: $f_R(x_\delta) > f_S(x_\delta)$ for all $f_R \in \phi(f_S;\mu_\delta,\mu_a)$.
 In fact, as $\sigma_\delta^2$ grows higher and higher, the receiver's expected utility conditional on seeing $f_S$ grows higher and higher.
 
-In this sense, by sampling data with a wider distribution, the sender can make the receiver conditionally more optimistic.
+In this sense, by sampling data with a wider distribution, the sender can make the receiver conditionally have higher expected utility.
 Fixing $x_\delta$, the sender would thus sample from the distribution in $M$ with the highest possible variance.
 The symmetric distribution in $M$ with the highest variance is the two-point distribution that places equal mass on $x_\delta - \overline{\sigma}$ and $x_\delta + \overline{\sigma}$.
 Hence, the low-curvature simple sender samples from this two-point distribution.
@@ -1214,7 +1176,8 @@ This is shown in the left panel (a).
 The high-curvature sender's data may also be poorly suited to the receiver's eventual choice.
 He samples in the smallest possible neighborhood of $0$ or $\overline{x}$.
 In this sense, he accurately describes the expected value of $y$ given $x$ at just one of these extreme points, but nowhere else.
-In the example of the policymaker and consultant, this means that a consultant would mostly collect data where a carbon tax is close to $0$, or where a carbon tax is excessively high, neither of which is likely to represent the policymaker's optimum.
+For example, a financial advisor providing a model of returns may estimate his data only in settings where the amount invested in a risky asset is very low, or very high.
+Or, an economist providing a policymaker a model of different taxes may estimate a model only in settings where the tax rate is very low or very high.
 
 The coupling of \emph{model simplicity} with \emph{strategic sampling} thus creates incentives to collect data that are poorly suited to assessing the effects of choices on outcomes.
 Intuitively, by sampling information on the edges of the receiver's choice space, senders create leeway for receivers to optimistically ``fill in the blanks'' about the values of outcomes at intermediate choices.
@@ -1227,7 +1190,7 @@ Thus, the result on sampling contrasts a sender's persuasive desire to fit a reg
 
 \paragraph{Accurate Sender's Gain}
 Because the accurate sender's models are not misspecified, his data sampling strategy does not affect the alternative DGPs $R$ considers.
-However, the accurate sender \emph{gains} from the existence of simple senders: he can make the receiver more optimistic than the truth.
+However, the accurate sender \emph{gains} from the existence of simple senders: he can ensure the receiver's perceived expected utility is higher than the truth.
 Suppose the accurate sender provides a model $f_S(x) = \beta_0+\beta_1x-\delta x^2$.
 Because the receiver believes that, with some probability, this model came from a simple type $\delta$ sender, she also entertains alternative DGPs.
 The accurate sender, however, knows that $f_S$ is the true DGP.
@@ -1255,9 +1218,13 @@ I probe this result further in Section \ref{section:simple}, when I characterize
 \subsection{Multidimensional Choices}
 I now extend the baseline model to allow the receiver to utilize multiple choice variables, and show how the theory delivers additional insights by allowing a simple sender to \emph{correlate data} about different choices.
 The key result is that the data underlying these multidimensional models are \emph{highly collinear} --- i.e. their variables are as correlated with each other as possible or anticorrelated with each other as possible.
-Concretely, returning to the example, imagine that the policymaker can shape consumer welfare not just through a carbon tax but also through clean energy subsidies.
-I show that the simple sender will sample data to represent situations where either the carbon tax and subsidy are both active at the same time, or such that only one of them is active at a time.
-Thus, the underlying data about the effects of these choices are unbalanced.
+
+Concretely, imagine that an investor can put money not just in one risky asset but in two --- say, stocks and real estate, whose risks interact.
+A simple advisor will collect data either on portfolios that hold a large amount of both assets at the same time, or on portfolios that hold a large amount of only one at a time.
+Or, imagine a policymaker who can shape consumer welfare through both a carbon tax and clean energy subsidy.
+In this case, a biased economist informing her decision may sample data to represent situations where either the carbon tax and subsidy are both active at the same time, or such that only one of them is active at a time.
+In either case, the underlying data about the effects of these choices are \emph{unbalanced}.
+
 \paragraph{Multidimensional Models}
 Suppose now that the receiver's choices are given by $x = (x_1,\ldots,x_n) \in X^n \subseteq \mathbb{R}^n$.
 The DGPs $f_R$ the receiver entertains are now as follows.
@@ -1366,7 +1333,7 @@ However, Theorem \ref{thm:samplingmulti} also shows that the sender's dataset \e
 If he \emph{neglects} an interaction effect between variables $x_i$ and $x_j$ (e.g., by always assuming it is $0$), he samples data so that they are as \emph{correlated as possible}.
 If he \emph{exaggerates} interactions, he samples data so that they are as \emph{anticorrelated as possible.}
 
-Concretely, suppose that the policymaker believes that the interaction of a carbon tax and clean energy subsidy may have particularly deleterious welfare effects at very high values, and that this is totally neglected by the consultant.
+Let us return to the example of the policymaker from earlier in the section. Suppose that the policymaker believes that the interaction of a carbon tax and clean energy subsidy may have particularly deleterious welfare effects at very high values, and that this is totally neglected by the consultant.
 The theorem states that this sender will sample data to favor settings where both a tax and subsidy are active simultaneously, rather than separately.
 
 Recall that any plausible DGPs the receiver entertains all have the same sample average value of $y$.
@@ -1456,9 +1423,10 @@ This gives simple senders a preference for $x_\delta$ values that tend to be sys
 Next, I study how the \emph{accuracy} of the receiver's choices is affected by the sender's strategic sampling.
 So far, I have assumed only that the receiver would like to maximize $\mathbb{E}[y|x]$, conditional on launching the initiative.
 However, in many settings, the receiver may also directly (or indirectly) value \emph{forecast accuracy}.
-In our running example, a policymaker may value not just picking the optimal carbon tax, but also being able to \emph{accurately forecast} the effects of her policy choice.
-Being able to predict the outcome (or set of outcomes) her policy choice could generate may allow her to better defend her choice to the politicians and the press, as well as to be more confident in her decision.
-That is, the receiver values \emph{knowing the true DGP}.
+An investor may not just value maximizing her \emph{expected} returns, but also being able to accurately predict her returns (or minimize risk).
+Or, a policymaker may not just value picking the right program design, but also accurately forecasting its effects.
+Being able to predict the outcome (or set of outcomes) her choice of initiative could generate may allow her to better defend her choice to boards of directors or the press, as well as to be more confident in her decision.
+In this sense, the receiver values \emph{knowing the true DGP}.
 
 To illustrate the impact of model simplicity and sampling on forecast-minded receivers, I consider a receiver whose expected utility is given by
 \begin{align}
@@ -1570,7 +1538,7 @@ When $\sigma_\delta$ is very small, $R$ chooses points close to $x_\delta$.
 \section{The Supply of Simple Senders}\label{section:simple}
 This section studies the \emph{supply} of simple senders that the receiver will receive models from in equilibrium.
 So far, I have taken the distribution of simple sender types as exogenous.
-However, Proposition \ref{prop:simplegain} shows that accurate senders gain from being misperceived as simple senders, in that their existence allows the receiver to entertain DGPs more optimistic than the truth, and thus be more likely to adopt the initiative.
+However, Proposition \ref{prop:simplegain} shows that accurate senders gain from being misperceived as simple senders, in that their existence allows the receiver to entertain DGPs that deliver higher expected utility than the truth, and thus be more likely to adopt the initiative.
 Moreover, this gain is different depending on the type $\delta$ of a simple sender.
 Thus, if an accurate sender could endogenously choose the \emph{supply} of simple senders who operated alongside him, what simple senders would he choose?
 Formally, I ask what \emph{distribution} of simple senders would maximize the accurate sender's expected gain.
@@ -1598,21 +1566,21 @@ These respectively correspond to senders who only provide ``linear regression'' 
 
 \subsection{Motivation}
 
-To motivate the role of the accurate sender further, I return to the problem of the consultant and the policymaker.
-Imagine an ``accurate'' consultant employed by a consulting organization, who can think about tradeoffs from carbon taxation in \emph{exactly} the way the policymaker would like.
-However, he can also choose to hire additional colleagues, who might think about tradeoffs in a simpler way than both himself and the policymaker.
+To motivate the role of the accurate sender further, I return to the problem of the financial advisor and the investor.
+Imagine an ``accurate'' financial advisor employed by a firm, who honestly estimates a true model of investment for a client.
+However, he can also choose to hire additional advisors, who might think about tradeoffs from investing in different assets in a simpler, more dogmatic way.
 He can choose how many of these colleagues to hire, as well as how simply they might think about problems.
 
-The consultant thus hires other consultants. The policymaker, in turn, is aware of the composition of the consultant's organization.
-When she hires the organization's services, she is randomly assigned either the ``accurate'' consultant or one of the ``simple'' consultants.
-Relatedly, she may hire a team composed of both the accurate consultant as well as other simple consultants, but not know how much oversight the accurate consultant exercised.
-Based on the model she is ultimately provided, she in turn attempts to \emph{infer} the sender's type, and thus whether she received a simple model.
-Thus, the problem boils down to: will the accurate consultant hire ``simple'' consultants to join him, what kind of simplicity will they adopt, and how many of those consultants will he hire?
+The advisor thus hires other advisors. The investor, in turn, is aware of the composition of the advisor's firm.
+When she hires the firm's services, she is randomly assigned either the ``accurate'' advisor or one of the ``simple'' advisors.
+Relatedly, she may hire a team composed of both the accurate advisor and other simple advisors, but not know how much oversight the accurate advisor exercised.
+Based on the model she is ultimately provided, she in turn attempts to \emph{infer} the advisor's type, and thus whether she received a simple model.
+Thus, the problem boils down to: will the accurate advisor hire ``simple'' advisors to join him?  If so, will they assume risky assets hold large risks, small risks, or intermediate risks? And how many of those advisors will he hire?
 
 The key interpretation of the design problem is thus that an accurate sender can endogenously shape the set of senders that the receiver considers, such as by actively hiring additional senders who model tradeoffs differently.
 Beyond hiring, I also highlight additional interpretations based on the motivating examples.
 \begin{enumerate}
-\item \textbf{Portfolio management.} Suppose the sender is a financial advisor who can estimate a highly accurate model of asset returns. The advisor may help train other managers or deploy ``robo-advisors'' that use simple rules of thumb. The receiver does not know if she is receiving a model from a sophisticated human advisor or a simple robo-advisor.
+\item \textbf{Portfolio management.} In the financial advisor example, the financial advisor may deploy ``robo-advisors'' that use simple rules of thumb for investing. The receiver does not know if she is receiving a model from a sophisticated human advisor or a simple robo-advisor.
 
 \item \textbf{Political narratives.} Suppose the sender is a politician who can accurately provide a ``narrative model'' of a policy's effects on voter welfare. However, he can also use online media accounts to propagate ``simple narratives'' of a policy's effects. He could also align himself with extremist politicians who the public knows provide simple narratives. For these reasons, a voter does not take a politician's narrative at face value, and instead considers alternative possibilities.
 
@@ -1630,7 +1598,7 @@ His objective is:
 \begin{align*}
 \max_{T} p_a\int_{f_S \in F_R} \max_{x}\mathbb{E}_{q|f_S,T}[f_R(x)]dP_{f_S}^a(f_S).
 \end{align*}
-As before, the type $a$ sender wants to make the receiver optimistic about the expected value of her choice.
+As before, the type $a$ sender wants to maximize the receiver's probability of adopting the initiative.
 I take $p_a$ as fixed; this could represent the type $a$ sender's capacity to hire others (higher $p_a$ means he has less latitude to hire), the exogenous choice of a platform/organization, or a market belief.\footnote{$p_a$ could also endogenously be chosen by the type $a$ sender himself to trade off the probability with which his services will be enlisted with receivers' perceptions of him.}
 
 
@@ -1642,7 +1610,7 @@ Conditional on the latter event, a type $\delta$ sender is then drawn according 
 Finally, the deployed sender strategically samples data as before, supplies the model of best fit, and provides it to the receiver, who makes her decision.
 
 \paragraph{Distribution of Simple Senders}
-The distribution of simple senders that maximizes the accurate sender's ability to make the receiver optimistic is as follows.
+The distribution of simple senders that maximizes the accurate sender's ability to maximize the probability the receiver adopts the initiative is as follows.
 \begin{restatable}{theorem}{optimaltype}
 There exists a function $\pi(\delta)$ such that $T^*$ is given by a continuous distribution $t$ with
 \begin{align}
@@ -1742,9 +1710,10 @@ Relatedly, this means that the type $a$ sender has no incentive to place mass on
 On the other hand, as $\delta$ gets farther and farther away from $\mathbb{E}_\gamma^R[\gamma]$, simple senders provide a larger and larger gain for the accurate sender.
 In fact, the gains to the sender are conditionally maximal if $\delta = 0$ or $\delta = \overline{\gamma}$.
 This is what drives the ``polarization'' of simple senders: the accurate sender, ex-ante, does not know what value of $\gamma$ will materialize, but does know that the gain will be small for intermediate values of $\gamma$, and thus pushes more mass to the edge.
+In the example of the financial advisor, ``simple'' advisors thus always assume that an asset holds either very small or very large risk.
 
 \paragraph{Variation with $p_a$} How does the polarization of simple senders vary with $p_a$ --- the likelihood that the receiver sees the accurate sender?
-In the example with the consultant and policymaker, the type $a$ sender may be required to provide his services $p_a$ of the time, but has latitude to choose the senders who the receiver sees $1-p_a$ of the time.
+The type $a$ sender may be required to provide his services $p_a$ of the time, but has latitude to choose the senders who the receiver sees $1-p_a$ of the time.
 As $p_a$ increases, this latitude decreases, and the receiver is conditionally more and more sure that she received the true model. 
 The following proposition shows that simple sender ``polarization'' is increasing in $p_a$, in the sense that as $p_a$ increases, $t(\delta)$ places more and more mass on extreme types with very high or low $\delta$ values.
 \begin{restatable}{proposition}{polarizationlimit}
@@ -1794,7 +1763,7 @@ In both cases, the receiver considers not only the sender's original model, but 
 When the sender presents a low-curvature model, the expected utility delivered by these alternative DGPs is strictly increasing in the spread of data collection.
 Thus, conditional on receiving a low-curvature model, the receiver's perceived expected utility is increasing in that spread.
 When the sender presents a high-curvature model, the expected utility delivered by these alternative DGPs is strictly decreasing in the spread of data collection, which gives a high-curvature sender an incentive to sample data with minimal spread, i.e. locally in a small neighborhood of a point.
-In either case, this strategic data sampling increases the receiver's optimism about the potential impact of her optimal choice, in the sense of maximizing her perceived expected utility, and thus making her more likely to launch the initiative.
+In either case, this strategic data sampling conditionally increases the receiver's expected utilify about the potential impact of her optimal choice, in the sense of maximizing her perceived expected utility, and thus making her more likely to launch the initiative.
 When choices are multivariate, I show that this mechanism generalizes, and the sender samples data in a way that maximizes collinearity between variables, and makes them as correlated (or anticorrelated) as possible.
 
 I then show that an accurate sender gains from being misperceived as a simple sender, providing a channel for the existence of simple senders in equilibrium.
@@ -2666,8 +2635,8 @@ Appendix \ref{section:general} allows tradeoffs to be non-quadratic.
 In the main text, a type $\delta$ sender's model fixes curvature at a single value $\delta$.
 However, in reality, senders and receivers alike may consider multiple tradeoffs in different ways.
 \begin{itemize}
-\item Senders could estimate \emph{some} tradeoffs and assume the worst-case or neglect others. In the example, the consultant may thoroughly estimate how carbon taxes affect energy prices, but assume a worst-case scenario for their effects on political backlash. 
-\item Senders could \emph{calibrate} the value of a tradeoff at a fixed parameter, without estimating it on the real data. For example, the consultant may calibrate the effect of carbon taxes on energy prices using an elasticity from the literature, rather than organically estimating it on data.
+\item Senders could estimate \emph{some} tradeoffs and assume the worst-case or neglect others. 
+\item Senders could \emph{calibrate} the value of a tradeoff at a fixed parameter, without estimating it on the real data. 
 \end{itemize}
 Accordingly, I now assume that a sender's type $\theta$ is a \emph{subset} of $\Gamma$, with the following structure.
 
