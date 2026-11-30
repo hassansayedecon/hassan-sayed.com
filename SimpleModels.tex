@@ -78,7 +78,7 @@ I would like to thank Pietro Ortoleva, Francesco Fabbri, Faruk Gul, Quan Le, Ale
 \maketitle 
 \begin{abstract}
 \normalsize
-Many real-world decisions rely on models and data supplied by experts, like consultants, researchers, and AI chatbots. I study how model simplification distorts data collection when  experts are biased. A receiver decides whether to adopt an initiative and, if so, must make an implementation choice. However, she is uncertain about the data-generating process (DGP) mapping these choices to outcomes. A sender, who wants to maximize the probability of adoption, samples data and estimates a model of this DGP. The sender is either an accurate or simple type. The accurate sender recovers the true DGP. The simple sender is misspecified and assumes the \emph{curvature} of the DGP has a predetermined value. I show that if the receiver suspects the sender might be simple, she must also entertain alternative DGPs, which the sender can influence through his choice of underlying data. In equilibrium, a simple sender samples data only about extreme choices the receiver is unlikely to make. In this case, the sender entertains alternative DGPs that deliver higher expected utility than the sender's original model, increasing her likelihood of adopting the initiative. An accurate sender benefits from being mispersceived as simple because the receiver continues to entertain these alternative DGPs, making her more likely to adopt the initiative than if she knew the truth. An accurate sender benefits most when the type space of simple senders is ``polarized'' and they estimate only extremely low- or high-curvature models. In the limit, these correspond to linear regressions and ``worst-case scenarios.''
+Many real-world decisions rely on models and data supplied by experts, like consultants, researchers, and AI chatbots. I study how model simplification distorts data collection when experts are biased. A receiver decides whether to adopt an initiative and, if so, must choose how to implement it. However, she is uncertain about the data-generating process (DGP) mapping implementation choices to outcomes. A sender, who wants to maximize the probability of adoption, samples data and estimates a model of this DGP. The sender is either an accurate or simple type. The accurate sender recovers the true DGP. The simple sender is misspecified and dogmatically assumes the \emph{curvature} of the DGP has a predetermined value. I show that if the receiver suspects the sender might be simple, she must also entertain alternative DGPs, which the sender can influence through his choice of underlying data. In equilibrium, a simple sender samples data only about extreme choices the receiver is unlikely to make. This forces the receiver to entertain alternative DGPs that deliver higher expected utility than the sender's original model, increasing her likelihood of adopting the initiative. An accurate sender benefits from being misperceived as simple because the receiver still entertains these alternative DGPs, making her more likely to adopt the initiative than if she knew the truth. An accurate sender benefits most when the type space of simple senders is ``polarized'' toward those who estimate only extremely low- or high-curvature models. In the limit, these correspond to linear regressions and ``worst-case scenarios.''
 \end{abstract}
 \end{titlingpage}
 
@@ -122,11 +122,10 @@ The reason is that the spread of his data determines where alternative DGPs agre
 Because these alternatives differ from his model in their curvature, the sender can choose the spread of his data to ensure that they bend above his original model at intermediate choices.
 This raises the receiver's perceived expected utility from her best choice, making her more likely to adopt the initiative.
 
-Second, I show that an accurate sender benefits from being mistaken for a simple one. In this case, the receiver entertains both the true DGP (which the accurate sender provides) and more optimistic alternatives, making her more likely to adopt the initiative.
-Both accurate and simple senders thus receive positive rents, creating a channel for both sender types to coexist.
+Second, I show that an accurate sender benefits from being mistaken for a simple one. In this case, the receiver entertains both the true DGP and more optimistic alternatives. This makes her more likely to adopt the initiative than if she knew the true DGP.
 Third, I show that accurate senders benefit most when simple experts \emph{polarize} into two groups: those who assume the relationship between choices and outcomes is nearly linear, and those who assume that the costs of actions are as high as possible.
 The reason is that the accurate sender's benefit from being perceived as simple is larger the farther the \emph{curvature} of his model is from the receiver's prior expectation, and is maximized when accurate senders are surrounded only by simple senders who assume extremely low or high curvature.
-In limiting cases, these correspond to ``linear regression'' models and ``worst-case scenario'' models.
+In limiting cases, these correspond to two common sorts of simple models: ``linear regression'' models and ``worst-case scenario'' models.
 
 \paragraph{Model Overview}
 A receiver --- such as a policymaker, CEO, investor, or voter --- is debating whether to launch an initiative --- such as a tax reform or a round of layoffs --- or to take an outside option.
@@ -279,6 +278,9 @@ Because the receiver cannot tell whether a model came from a simple or an accura
 Since simple senders sample strategically, these alternative DGPs deliver higher expected utility on average than the original model itself.
 The receiver thus weighs not only the true DGP, which the accurate sender knows to be correct, but also alternative DGPs that deliver higher expected utility than the truth.
 This makes her more likely to adopt the initiative, which benefits the accurate sender.
+Indeed, this misperception allows the accurate sender to earn strictly positive rents, in the sense that it makes the receiver entertain higher expected utility models than the one he provides.
+Simultaneously, a simple, dogmatic sender also receives positive rents, precisely because of the alternatives he can make the receiver entertain via strategic sampling.
+This creates a channel through which both types of sender coexist in equilibrium.
 
 I then extend the baseline model to multidimensional choices and show that simple senders collect data that maximize collinearity between variables.
 If a sender assumes a low \emph{interaction} effect between two variables, he samples data so that they are as correlated as possible; if he assumes a high interaction effect, he makes them as anticorrelated as possible.
@@ -362,7 +364,8 @@ The remainder of this section reviews the relevant literature.
 This paper broadly adds to our understanding of communication when information comes in the language of models and data.
 Its key contribution is to characterize the \emph{shape} of the datasets experts provide, how incentives to strategically sample data are informed by the simplicity of their models' curvature, and how the interaction of both can generate gains from ``model simplification.'' 
 
-A large literature on persuasion with models, in particular \citet{schwartzstein2021using}, studies how experts can use different models to make the same history of data tell different stories \citep{aina2023tailored,barron2024narrative,aina2025weighting}, as well as competition between models or narratives \citep{eliaz2020model,montiel2022competing}.
+A large literature on persuasion with models, in particular \citet{schwartzstein2021using}, studies how experts can use different models to make the same history of data tell different stories \citep{aina2023tailored,barron2024narrative,aina2025weighting}.
+Follow-on work studies competition between multiple senders who provide models or narratives \citep{eliaz2020model,montiel2022competing}.
 Much of this literature takes as given this past history of data --- whether those data are exogenous or endogenously generated by a principal's or agent's choices \citep{eliaz2020model,levy2022misspecified}.
 I instead hold fixed the set of \emph{models} a sender considers and allow his original \emph{data collection} process to be endogenous.
 The sender first chooses a data collection rule and then must provide the best-fitting model to those data, given his type.
